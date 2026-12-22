@@ -1,7 +1,7 @@
 // Karakter kartu kuis — gaya C (vinyl toy). Desain original. Dipakai oleh preview (index.html) & nanti kartu 3D.
 // Ekspor: buildChar(THREE, n) -> THREE.Group, berdiri di y=0, tinggi ±2.2.
 export const NAVY = '#1E2A4A', YEL = '#F2C14E', CREAM = '#F4EEDC', GOLD = '#F0BE3C', LEAF = '#5FA84A', PINK = '#F08A7A', ORANGE = '#E8853A', RED = '#D9453A';
-export const NAMES = ['Si Telur Emas', 'Tunas Cuan', 'Ksatria Market', 'Master Portofolio', 'Pemburu Gorengan', 'Legenda #MelekMarket'];
+export const NAMES = ['Si Telur Emas', 'Tunas Cuan', 'Ksatria Market', 'Master Portofolio', 'Pemburu Gorengan', 'Investor Legenda'];
 export function buildChar(THREE, n) {
   const M = (c, o = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: .42, clearcoat: .6, clearcoatRoughness: .3, sheen: .25, ...o });
   const GOLDM = () => M(GOLD, { metalness: .55, roughness: .28, clearcoat: 1 });
@@ -98,7 +98,7 @@ export function buildChar(THREE, n) {
     for (let i = 0; i < 6; i++) add(root, S(.03), M('#FFD36A', { emissive: '#FFB020', emissiveIntensity: .6 }), .78 + Math.sin(i * 2.1) * .3, 1.2 + (i % 3) * .1, .35 + Math.cos(i * 1.7) * .15);
     add(g, S(.17), '#E5533A', .5, .82, .32, [.45, 1, .8], [0, 0, -1.1]);
   }
-  if (n === 6) { // ---- Legenda #MelekMarket: phoenix emas, halo, jubah berbintang
+  if (n === 6) { // ---- Investor Legenda: phoenix emas, halo, jubah berbintang
     const stars = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#1E2A4A'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#FFD86A'; for (let i = 0; i < 40; i++) { const x = (i * 97) % 256, y = (i * 61 + 30) % 256, r = 2 + (i % 3) * 2; g.beginPath(); for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5, rr = k % 2 ? r * .45 : r; g.lineTo(x + Math.sin(a) * rr, y - Math.cos(a) * rr); } g.fill(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 2); return t; })();
     const cape = lathe([[.001, 1.6], [.45, 1.5], [.8, .9], [.95, .1], [.001, .1]], M('#FFFFFF', { map: stars, roughness: .6 }), root, 0, true); cape.position.z = -.15;
     add(root, new THREE.CylinderGeometry(.7, .8, .14, 48), GOLDM(), 0, .07, 0);                              // alas

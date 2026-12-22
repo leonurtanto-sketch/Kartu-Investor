@@ -30,7 +30,7 @@ export const CARDS = [
            ['Cut Loss? Apa Itu', 2, '-50', 'Nunggu "balik modal" sambil berdoa. Yang balik cuma kenangan.']],
    weak: 'Saham digembok (suspend)', res: 'Nasihat temen', stats: [1, 1, 5],
    flavor: 'Gorengan itu enak sesekali, bahaya kalau jadi menu tiap hari.' },
- { name: 'Legenda #MelekMarket', stage: 'Tahap Akhir · Legenda', lv: 99, rar: 'Legendaris', acc: '#E5B23A', acc2: '#FBEFC8', holo: true,
+ { name: 'Investor Legenda', stage: 'Tahap Akhir · Legenda', lv: 99, rar: 'Legendaris', acc: '#E5B23A', acc2: '#FBEFC8', holo: true,
    info: 'Hobi: bagi ilmu ke satu tongkrongan · Senjata rahasia: waktu',
    moves: [['Bunga Berbunga', 2, '+99', 'Compounding bertahun-tahun. Kecil di awal, kerasa banget di akhir.'],
            ['Ajak Temen Melek', 3, '+∞', 'Ngajarin temen soal investasi. Efek: semua sekutu dapat +literasi.']],

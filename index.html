@@ -83,6 +83,7 @@ h1 em{font-style:normal;background:var(--yel);padding:0 .18em;border-radius:.2em
 .mt .bar{height:12px;border-width:2px}.mt b{text-align:right}
 .res h2{font:800 22px Rubik;margin:0 0 10px}
 .cta{margin-top:8px;background:var(--navy);color:var(--cream);border-radius:24px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center}
+.cta .yb{height:34px;display:block;margin:0 0 18px}
 .cta h2{font:800 clamp(28px,4.4vw,40px)/1.08 Rubik;margin:0 0 12px;color:#fff}
 .cta h2 em{font-style:normal;color:var(--yel)}
 .cta p{margin:0 0 10px;font-size:17px;color:#E4DDCB}
@@ -232,8 +233,8 @@ function result(sc, fresh) {
       <div><h2>Investasi gak harus <em>sendirian.</em></h2>
         <p>Belajar saham itu jauh lebih seru (dan lebih waras) kalau ada temen diskusinya. Buka rekening saham lewat aku di YB Sekuritas, terus kita belajar bareng:</p>
         <ul><li>Bisa nanya-nanya langsung, gak ada pertanyaan yang bodoh</li><li>Temen diskusi yang sama-sama lagi belajar, biar gak gampang FOMO</li><li>Fokusnya ilmu, bukan sinyal</li></ul></div>
-      <div><a class="btn" href="${OPEN_ACCOUNT_URL}" target="_blank" rel="noopener">Buka akun & gabung →</a>
-        <small>Disclosure: Leonardo Nurtanto adalah WPPE di YB Sekuritas. Investasi saham mengandung risiko, harga bisa naik dan turun. Pahami dulu sebelum mulai.</small></div>
+      <div><img class="yb" src="yb-wordmark-white.png" alt="YB Sekuritas" width="135" height="34"><a class="btn" href="${OPEN_ACCOUNT_URL}" target="_blank" rel="noopener">Buka akun & gabung →</a>
+        <small>Disclosure: Leonardo Nurtanto adalah Equity Sales di YB Sekuritas. Investasi saham mengandung risiko, harga bisa naik dan turun. Pahami dulu sebelum mulai.</small></div>
     </div></section>${gallery()}`;
   fit(); addEventListener('resize', fit);
   if (fresh) setTimeout(() => { const r = document.getElementById('rot'); if (r) r.style.transform = 'rotateY(0deg)'; }, 500);
