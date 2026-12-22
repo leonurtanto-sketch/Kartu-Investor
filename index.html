@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="id"><head>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Jawab 12 pertanyaan, dapetin kartu investor 3D kamu. Kuis #MelekMarket by @leonardonurtanto.">
+<meta property="og:title" content="Kamu investor tipe yang mana? | Kartu Investor #MelekMarket">
+<meta property="og:description" content="Jawab 12 pertanyaan santai, dapetin kartu investor 3D kamu. Gratis, tanpa daftar.">
+<meta property="og:image" content="https://leonurtanto-sketch.github.io/Kartu-Investor/og.jpg">
+<meta property="og:url" content="https://leonurtanto-sketch.github.io/Kartu-Investor/">
+<meta name="twitter:card" content="summary_large_image">
+<meta charset="utf-8">
+<title>Kartu investor #MelekMarket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,600;0,800;1,600&family=Quicksand:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#1E2A4A;--yel:#F2C14E;--cream:#F4EEDC;--ink:#1E2A4A;--soft:#3A3F55;--acc:#999;--acc2:#eee}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#F4EEDC;color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;font-weight:600;overflow-x:clip;min-height:100vh;position:relative}
+body:before{content:"";position:fixed;inset:-50%;z-index:-1;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.45) 0 5deg,transparent 5deg 15deg),radial-gradient(circle at 50% 40%,#FFF8E6,#F4EEDC 55%,#E6DCC2)}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:99px;border:3px solid var(--navy);background:var(--yel);font:800 18px Rubik,sans-serif;color:var(--navy);box-shadow:0 5px 0 var(--navy);transition:transform .1s,box-shadow .1s;text-decoration:none}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--navy)}
+.btn.ghost{background:#fff}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid #3E6FD8;outline-offset:3px}
+h1{font:800 clamp(40px,7vw,64px)/1.02 Rubik,sans-serif;margin:0;letter-spacing:-.01em}
+h1 em{font-style:normal;background:var(--yel);padding:0 .18em;border-radius:.2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pill{display:inline-block;font:800 14px Rubik,sans-serif;letter-spacing:.04em;background:var(--navy);color:var(--yel);padding:6px 14px;border-radius:99px}
+.lead{font-size:19px;color:var(--soft);max-width:34em;margin:18px 0 26px}
+.meta{font-size:15px;color:#6A6D7E;margin-top:14px}
+/* landing */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;min-height:calc(100vh - 120px)}
+.fan{position:relative;height:clamp(320px,46vw,560px)}
+.fan .mc{position:absolute;aspect-ratio:750/1050;left:50%;top:50%;width:clamp(150px,19vw,250px);border-radius:12px;box-shadow:0 0 0 3px var(--navy),0 16px 30px rgba(30,42,74,.28);transform-origin:50% 120%}
+.mc{overflow:hidden;background:#C9BFA6 center/cover;display:grid;place-items:center;text-align:center}
+.mc span{background:var(--navy);color:var(--yel);font:800 clamp(13px,1.4vw,17px)/1.2 Rubik;padding:6px 10px;border-radius:10px;margin:0 10px;position:relative}
+.mc b{position:absolute;top:14%;left:0;right:0;font:800 clamp(48px,6vw,80px) Rubik;color:#fff;text-shadow:0 3px 0 var(--navy)}
+@media (prefers-reduced-motion:no-preference){.fan .mc{animation:bob 4s ease-in-out infinite;animation-delay:calc(var(--i)*-.6s)}}
+@keyframes bob{50%{translate:0 -10px}}
+/* kuis */
+.quiz{max-width:720px;margin:0 auto}
+.prog{display:flex;align-items:center;gap:14px;font:800 16px Rubik,sans-serif}
+.bar{flex:1;height:14px;border-radius:99px;background:#fff;border:3px solid var(--navy);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--yel);transition:width .3s}
+.qcard{background:#fff;border:4px solid var(--navy);border-radius:24px;padding:clamp(20px,4vw,36px);margin-top:20px;box-shadow:0 8px 0 var(--navy)}
+.qcard h2{font:800 clamp(24px,4.4vw,34px)/1.15 Rubik,sans-serif;margin:0 0 20px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;min-height:60px;padding:12px 16px;border-radius:16px;border:3px solid var(--navy);background:var(--cream);font:600 17px/1.3 Rubik,sans-serif;transition:background .15s,transform .1s}
+.opt b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--yel);display:grid;place-items:center;font:800 16px Rubik}
+.opt:hover{background:#FFF3CF}.opt.sel{background:var(--yel)}
+.back{background:none;border:0;font:800 16px Rubik;color:var(--soft);padding:12px 4px;margin-top:12px;min-height:44px}
+.slide{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateX(24px)}}
+@media (prefers-reduced-motion:reduce){.slide{animation:none}}
+/* hasil */
+.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.cardbox{width:calc(750px*var(--s,.6));height:calc(1050px*var(--s,.6));perspective:2200px;justify-self:center}
+.flip{width:750px;height:1050px;transform:scale(var(--s,.6));transform-origin:0 0;position:relative;transform-style:preserve-3d}
+.rot{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.3,1.35,.5,1)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.backf{transform:rotateY(180deg);border-radius:38px;background:var(--navy);box-shadow:0 0 0 6px var(--navy),0 24px 50px rgba(30,42,74,.35);display:grid;place-items:center;overflow:hidden}
+.backf:before{content:"";position:absolute;inset:22px;border:5px solid var(--yel);border-radius:24px;background:radial-gradient(circle at 50% 50%,#2B3A63,#1E2A4A 70%),repeating-linear-gradient(45deg,rgba(242,193,78,.08) 0 14px,transparent 14px 28px)}
+.backf div{position:relative;text-align:center;color:var(--yel);font:800 44px/1.1 Rubik,sans-serif}
+.backf div span{display:block;width:220px;height:220px;margin:0 auto 26px;border-radius:50%;border:10px solid var(--yel);display:grid;place-items:center;font-size:120px;color:var(--cream)}
+.backf small{display:block;font-size:24px;color:var(--cream);margin-top:10px;letter-spacing:.08em}
+.got{font:800 18px Rubik,sans-serif;color:var(--soft)}
+.res h1{margin-top:6px}
+.why{font-size:19px;color:var(--soft);margin:14px 0 18px}
+.steps{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
+.steps li{background:#fff;border:3px solid var(--navy);border-radius:14px;padding:10px 14px 10px 50px;position:relative;font-size:16px}
+.steps li:before{content:counter(s);counter-increment:s;position:absolute;left:12px;top:50%;translate:0 -50%;width:28px;height:28px;border-radius:50%;background:var(--yel);border:2px solid var(--navy);display:grid;place-items:center;font:800 14px Rubik}
+.steps{counter-reset:s}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.hint{font-size:14px;color:#6A6D7E;margin-top:12px}
+.note{font-size:15px;color:var(--soft);background:#fff;border:2px dashed var(--navy);border-radius:14px;padding:10px 14px;margin-top:14px}
+/* nama, skor, cta */
+.nick{width:100%;min-height:56px;font:600 18px Rubik,sans-serif;padding:0 16px;border-radius:14px;border:3px solid var(--navy);background:var(--cream);margin:4px 0 18px}
+.nick:focus-visible{outline:3px solid #3E6FD8;outline-offset:2px}
+.sec{font:800 14px Rubik;color:#6A6D7E;margin:0 0 6px}
+.badge{display:inline-block;font:800 15px Rubik;background:#fff;border:3px solid var(--navy);border-radius:99px;padding:4px 12px;margin:2px 6px 0 0}
+.meters{display:grid;gap:8px;margin:16px 0 18px}
+.mt{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;align-items:center;gap:10px;font:800 15px Rubik}
+.mt .bar{height:12px;border-width:2px}.mt b{text-align:right}
+.res h2{font:800 22px Rubik;margin:0 0 10px}
+.cta{margin-top:8px;background:var(--navy);color:var(--cream);border-radius:24px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center}
+.cta h2{font:800 clamp(28px,4.4vw,40px)/1.08 Rubik;margin:0 0 12px;color:#fff}
+.cta h2 em{font-style:normal;color:var(--yel)}
+.cta p{margin:0 0 10px;font-size:17px;color:#E4DDCB}
+.cta ul{margin:0 0 4px;padding-left:20px;font-size:16px;color:#E4DDCB}
+.cta .btn{width:100%;min-height:60px;font-size:19px}
+.cta small{display:block;font-size:13px;color:#B9B3A4;margin-top:12px}
+@media (max-width:820px){.cta{grid-template-columns:minmax(0,1fr)}}
+/* galeri */
+.gal h2{font:800 clamp(26px,4vw,36px)/1.1 Rubik;margin:0 0 6px}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 4px 20px}
+.strip figure{flex:none;width:clamp(170px,22vw,230px);margin:0;scroll-snap-align:start;text-align:center;font:800 15px Rubik}
+.strip img,.strip .mc{width:100%;border-radius:12px;box-shadow:0 0 0 3px var(--navy);display:block;margin-bottom:8px}
+.strip .mc{aspect-ratio:750/1050}
+.gnav{display:flex;gap:10px}.gnav button{width:48px;height:48px;border-radius:50%;border:3px solid var(--navy);background:#fff;font:800 20px Rubik}
+/* overlay simpan */
+.ov{position:fixed;inset:0;background:rgba(20,27,48,.82);display:grid;place-items:center;padding:20px;z-index:9}
+.ov div{text-align:center;color:#fff;font-size:17px;max-width:420px}
+.ov img{width:100%;max-height:72vh;object-fit:contain;border-radius:14px;margin-bottom:14px}
+footer{font-size:13px;color:#5A5E70;text-align:center}
+footer p{margin:4px auto;max-width:60em}
+/* kartu (sama dengan card/index.html) */
+.card{width:750px;height:1050px;border-radius:38px;padding:20px;position:relative;transform-style:preserve-3d;background:linear-gradient(145deg,var(--acc) 0%,var(--acc2) 45%,var(--acc) 100%);box-shadow:0 0 0 6px var(--navy),0 24px 50px rgba(30,42,74,.35);transition:transform .08s;color:var(--navy)}
+.inner{height:100%;border-radius:22px;background:var(--cream);padding:16px 22px 12px;display:flex;flex-direction:column;border:4px solid var(--navy);position:relative;overflow:hidden;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:center}
+.card .pill{font-size:17px;text-transform:uppercase;letter-spacing:.06em;padding:5px 14px}
+.rar{font:800 17px Rubik;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:6px;align-items:center}
+.rar i{width:14px;height:14px;background:var(--acc);border:3px solid var(--navy);transform:rotate(45deg);display:block}
+.nm{display:flex;justify-content:space-between;align-items:flex-end;margin:6px 2px 8px}
+.nm h3{margin:0;font:800 44px/1 Rubik}
+.lv{font:800 20px Rubik;white-space:nowrap}.lv b{font-size:46px;margin-left:4px}
+.art{height:458px;border-radius:18px;border:5px solid var(--navy);position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;background:radial-gradient(circle at 50% 42%,#FFFFFF 0%,var(--acc2) 45%,var(--acc) 120%)}
+.art:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 60%,rgba(255,255,255,.22) 0 6deg,transparent 6deg 18deg)}
+.art canvas,.art img{position:absolute;inset:0;width:100%!important;height:100%!important}
+.info{font:600 16px Rubik;text-align:center;background:var(--navy);color:#F4EEDC;margin:-14px 30px 8px;padding:6px 12px;border-radius:0 0 12px 12px;position:relative;z-index:2}
+.mv{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;padding:9px 4px;border-bottom:2px dashed rgba(30,42,74,.25)}
+.cost{display:flex;gap:3px}.cost span{width:22px;height:22px;border-radius:50%;background:var(--yel);border:3px solid var(--navy);position:relative}
+.cost span:after{content:"";position:absolute;inset:4px;border-radius:50%;border:2px solid rgba(30,42,74,.45)}
+.mv h4{margin:0;font:800 27px Rubik}.mv .v{font:800 30px Rubik}
+.mv p{grid-column:1/4;margin:0;font:600 19px/1.3 Rubik;color:#3A3F55}
+.row{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:10px;margin-top:10px}
+.box{background:#fff;border:3px solid var(--navy);border-radius:12px;padding:7px 10px}
+.box small{display:block;font:800 13px Rubik;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);filter:brightness(.7)}
+.box div{font:600 17px/1.2 Rubik}
+.st{display:flex;align-items:center;gap:6px;font:800 13px Rubik;text-transform:uppercase;letter-spacing:.04em}
+.st em{width:66px;flex:none;font-style:normal}.st span{width:14px;flex:none;height:9px;border-radius:3px;background:rgba(30,42,74,.15)}.st span.on{background:var(--navy)}
+.fl{margin-top:12px;font:700 19px/1.3 Quicksand,sans-serif;font-style:italic;color:#4A4E62;border-left:5px solid var(--acc);padding:2px 0 2px 12px}
+.ft{margin-top:auto;display:flex;justify-content:space-between;align-items:end;font:800 15px Rubik}
+.ft .d{font:600 12px Rubik;color:#6A6D7E;display:block;margin-top:2px}
+.holo .art:after{opacity:.35!important}
+.holo:after,.holo .art:after{content:"";position:absolute;inset:0;border-radius:38px;z-index:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.85;background:linear-gradient(115deg,transparent 20%,#ff8ad8 32%,#8afff4 42%,#fff38a 52%,#a98aff 62%,transparent 75%);background-size:220% 220%;background-position:var(--hx,40%) 50%}
+@media (max-width:820px){.hero{grid-template-columns:minmax(0,1fr);min-height:0;text-align:center}.hero .lead{margin-inline:auto}.fan{order:-1;height:clamp(280px,70vw,420px)}.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<main id="app"><div class="band"><p>Memuat kuis…</p></div></main>
+<footer class="band"><p><b>Disclaimer:</b> Kuis ini hanya untuk hiburan dan edukasi, bukan rekomendasi atau ajakan membeli/menjual efek tertentu, dan bukan penilaian profil risiko resmi. Keputusan investasi sepenuhnya tanggung jawab masing-masing investor.</p><p><b>Kasih ilmu, bukan kasih sinyal.</b> Dibuat oleh @leonardonurtanto · #MelekMarket</p></footer>
+
+<script type="module">
+import { CARDS, STAT_NAMES } from './data.js';
+import { QUESTIONS, RESULTS, SECTIONS, STYLES, OPEN_ACCOUNT_URL, scoreToCard } from './quiz.js';
+import { buildChar, toonify } from './chars.js';
+{
+const SHARE_URL = 'https://leonurtanto-sketch.github.io/Kartu-Investor/';
+const LOCAL = location.hostname === '127.0.0.1';
+const THREE_URL = LOCAL ? '../../videos/style-test/cine/vendor/three.module.min.js' : './vendor/three.module.min.js';
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+let ans = [], qi = 0, cleanup = null, nick = (store.get('mm-nick') || '').slice(0, 16);
+const seen = new Set((store.get('mm-seen') || '').split(',').filter(Boolean).map(Number));
+
+function landing() {
+  stop();
+  app.innerHTML = `<section class="band hero"><div>
+      <span class="pill">Kuis #MelekMarket</span>
+      <h1 style="margin-top:16px">Kamu investor<br>tipe <em>yang mana?</em></h1>
+      <p class="lead">Jawab 12 pertanyaan santai soal jam terbang, ilmu, dan mental investasimu. Di akhir, kamu dapet kartu investor 3D yang paling mirip sama kamu. Ada 6 kartu, dari Si Telur Emas sampai Legenda.</p>
+      <button class="btn" id="go">Mulai kuis →</button>
+      <p class="meta">±2 menit · gratis · tanpa daftar</p>
+    </div><div class="fan" aria-hidden="true">${[1, 2, 3, 4, 5, 6].map((n, i) => `<div class="mc" style="--i:${i};background-image:url(cards/blur-${n}.jpg);transform:translate(-50%,-50%) translateX(${(i - 2.5) * 7}%) rotate(${(i - 2.5) * 8}deg)">${i === 5 ? '<b>?</b><span>Kartu kamu yang mana?</span>' : ''}</div>`).join('')}</div></section>
+    ${gallery()}`;
+  document.getElementById('go').onclick = nickname;
+  wireGallery();
+}
+
+function nickname() {
+  stop();
+  app.innerHTML = `<section class="band quiz"><form class="qcard slide" id="nf"><h2>Panggil kamu siapa?</h2>
+    <label class="sec" for="nick">Nama panggilan (opsional, buat ditulis di kartu Story-mu)</label>
+    <input class="nick" id="nick" maxlength="16" autocomplete="nickname" placeholder="Misal: Dina" value="${esc(nick)}">
+    <button class="btn" type="submit">Lanjut ke pertanyaan →</button></form>
+    <button class="back" id="bk">← Balik ke awal</button></section>`;
+  document.getElementById('nf').onsubmit = e => { e.preventDefault(); nick = document.getElementById('nick').value.trim().slice(0, 16); store.set('mm-nick', nick); ans = []; qi = 0; question(); };
+  document.getElementById('bk').onclick = landing;
+  scrollTo({ top: 0 });
+}
+
+function question() {
+  stop();
+  const Q = QUESTIONS[qi];
+  app.innerHTML = `<section class="band quiz"><div class="prog"><span>${qi + 1}/${QUESTIONS.length}</span><div class="bar"><i style="width:${qi / QUESTIONS.length * 100}%"></i></div></div>
+    <div class="qcard slide"><p class="sec">Bagian ${Q.s + 1} · ${SECTIONS[Q.s]}</p><h2>${esc(Q.q)}</h2><div class="opts">${Q.o.map((o, i) => `<button class="opt${ans[qi] === i ? ' sel' : ''}" data-i="${i}" id="opt-${i}"><b>${'ABCD'[i]}</b><span>${esc(o[0])}</span></button>`).join('')}</div></div>
+    <button class="back" id="bk">← ${qi ? 'Pertanyaan sebelumnya' : 'Ganti nama'}</button></section>`;
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    b.classList.add('sel'); ans[qi] = +b.dataset.i;
+    setTimeout(() => { if (qi < QUESTIONS.length - 1) { qi++; question(); } else result(scoreToCard(ans), true); }, 220);
+  });
+  document.getElementById('bk').onclick = () => { if (qi) { qi--; question(); } else nickname(); };
+  scrollTo({ top: 0 });
+}
+
+function cardHTML(n) {
+  const C = CARDS[n - 1];
+  return `<div class="card${C.holo ? ' holo' : ''}" style="--acc:${C.acc};--acc2:${C.acc2}"><div class="inner">
+    <div class="top"><span class="pill">${esc(C.stage)}</span><span class="rar"><i></i>${esc(C.rar)}</span></div>
+    <div class="nm"><h3>${esc(C.name)}</h3><div class="lv">LV<b>${esc(C.lv)}</b></div></div>
+    <div class="art" id="art"><img src="cards/card-${n}.jpg" alt="" style="object-fit:cover;object-position:50% 16.5%;transform:scale(1.14);display:none" id="artimg"></div>
+    <div class="info">${esc(C.info)}</div>
+    ${C.moves.map(([nm, cost, v, d]) => `<div class="mv"><div class="cost">${'<span></span>'.repeat(cost)}</div><h4>${esc(nm)}</h4><div class="v">${esc(v)}</div><p>${esc(d)}</p></div>`).join('')}
+    <div class="row"><div class="box"><small>Kelemahan</small><div>${esc(C.weak)}</div></div><div class="box"><small>Kebal</small><div>${esc(C.res)}</div></div>
+      <div class="box">${C.stats.map((s, i) => `<div class="st"><em>${STAT_NAMES[i]}</em>${[0, 1, 2, 3, 4].map(k => `<span class="${k < s ? 'on' : ''}"></span>`).join('')}</div>`).join('')}</div></div>
+    <div class="fl">“${esc(C.flavor)}”</div>
+    <div class="ft"><span>@leonardonurtanto · #MelekMarket<span class="d">Kartu hiburan &amp; edukasi. Bukan ajakan jual/beli efek.</span></span><span>${String(n).padStart(3, '0')}/006</span></div>
+  </div></div>`;
+}
+
+function result(sc, fresh) {
+  stop();
+  const n = sc.card, C = CARDS[n - 1], R = RESULTS[n - 1];
+  seen.add(n); store.set('mm-seen', [...seen].join(',')); store.set('mm-last', JSON.stringify(sc));
+  const meter = (l, v) => `<div class="mt"><span>${l}</span><div class="bar"><i style="width:${v}%"></i></div><b>${v}</b></div>`;
+  app.innerHTML = `<section class="band res">
+    <div class="cardbox" id="cb"><div class="flip"><div class="rot" id="rot" style="transform:rotateY(${fresh ? 180 : 0}deg)">
+      <div class="face">${cardHTML(n)}</div>
+      <div class="face backf"><div><span>?</span>KARTU INVESTOR<small>#MELEKMARKET</small></div></div>
+    </div></div></div>
+    <div><span class="got">${nick ? 'Kartu ' + esc(nick) + ':' : 'Kartu kamu:'}</span><h1>${esc(C.name)}</h1>
+      <p style="margin:10px 0 0"><span class="badge">Gaya: ${STYLES[sc.style]}</span><span class="badge">HP ${sc.hp}/100</span></p>
+      <p class="why">${esc(R.why)}</p>
+      <div class="meters">${meter('Jam Terbang', sc.jt)}${meter('Ilmu', sc.il)}${meter('Mental', sc.me)}${meter('Dana darurat', sc.hp)}</div>
+      <h2>Evolusi berikutnya</h2>
+      <ol class="steps">${R.next.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+      <div class="acts"><button class="btn" id="save">Simpan untuk Story</button><button class="btn ghost" id="share">Salin link kuis</button><button class="btn ghost" id="again">Ulangi kuis</button></div>
+      <p class="hint">Geser karakter di kartu buat muterin dia. HP = seberapa tebal dana daruratmu.</p>
+      <p class="note" id="sharenote" hidden></p>
+    </div></section>
+    <section class="band"><div class="cta">
+      <div><h2>Investasi gak harus <em>sendirian.</em></h2>
+        <p>Belajar saham itu jauh lebih seru (dan lebih waras) kalau ada temen diskusinya. Buka rekening saham lewat aku di YB Sekuritas, terus kita belajar bareng:</p>
+        <ul><li>Bisa nanya-nanya langsung, gak ada pertanyaan yang bodoh</li><li>Temen diskusi yang sama-sama lagi belajar, biar gak gampang FOMO</li><li>Fokusnya ilmu, bukan sinyal</li></ul></div>
+      <div><a class="btn" href="${OPEN_ACCOUNT_URL}" target="_blank" rel="noopener">Buka akun & gabung →</a>
+        <small>Disclosure: Leonardo Nurtanto adalah WPPE di YB Sekuritas. Investasi saham mengandung risiko, harga bisa naik dan turun. Pahami dulu sebelum mulai.</small></div>
+    </div></section>${gallery()}`;
+  fit(); addEventListener('resize', fit);
+  if (fresh) setTimeout(() => { const r = document.getElementById('rot'); if (r) r.style.transform = 'rotateY(0deg)'; }, 500);
+  document.getElementById('again').onclick = () => { ans = []; qi = 0; question(); };
+  document.getElementById('save').onclick = async () => {
+    const ov = document.createElement('div'); ov.className = 'ov';
+    ov.innerHTML = `<div><p>Lagi bikin gambar Story…</p></div>`; document.body.appendChild(ov);
+    ov.onclick = e => { if (e.target === ov || e.target.id === 'cls') ov.remove(); };
+    let src = `cards/card-${n}.jpg`;
+    try { src = await storyImage(n); } catch {}
+    const fname = `kartu-melekmarket-${n}.jpg`;
+    ov.innerHTML = `<div><img src="${src}" alt="Gambar Story kartu ${esc(C.name)}"><p>Pasang di Story dan tag <b>@leonardonurtanto</b> ya! Kalau tombolnya gak jalan, tekan lama gambarnya (HP) atau klik kanan (laptop), terus pilih <b>Simpan gambar</b>.</p>
+      <div class="acts" style="justify-content:center"><a class="btn" href="${src}" download="${fname}">Download</a><button class="btn ghost" id="shr" hidden>Bagikan</button><button class="btn ghost" id="cls">Tutup</button></div></div>`;
+    try { const blob = await (await fetch(src)).blob(), file = new File([blob], fname, { type: 'image/jpeg' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { const b = ov.querySelector('#shr'); b.hidden = false; b.onclick = () => navigator.share({ files: [file], text: 'Kamu kartu apa? #MelekMarket' }).catch(() => {}); } } catch {}
+  };
+  document.getElementById('share').onclick = async () => {
+    const note = document.getElementById('sharenote'), url = SHARE_URL || location.href.split('#')[0];
+    const text = `Aku ${C.name}! Kamu kartu apa? Cek di kuis #MelekMarket: ${url}`;
+    try { await navigator.clipboard.writeText(text); note.textContent = 'Link udah disalin. Tinggal tempel di chat atau Story ya!'; }
+    catch { note.textContent = 'Salin manual ya: ' + text; }
+    note.hidden = false;
+  };
+  wireGallery(); mount3D(n); scrollTo({ top: 0 });
+}
+
+async function storyImage(n) {
+  const C = CARDS[n - 1], cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920; const g = cv.getContext('2d');
+  await Promise.all(['800 80px Rubik', '600 40px Rubik'].map(f => document.fonts.load(f).catch(() => {})));
+  const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = `cards/card-${n}.jpg`; });
+  const bg = g.createRadialGradient(540, 1050, 80, 540, 1050, 1200); bg.addColorStop(0, '#FFF8E6'); bg.addColorStop(.55, '#F4EEDC'); bg.addColorStop(1, '#E2D6B8'); g.fillStyle = bg; g.fillRect(0, 0, 1080, 1920);
+  g.save(); g.translate(540, 1050); g.fillStyle = 'rgba(255,255,255,.4)'; for (let k = 0; k < 24; k++) { g.rotate(Math.PI / 12); g.beginPath(); g.moveTo(0, 0); g.lineTo(-90, -1600); g.lineTo(90, -1600); g.fill(); } g.restore();
+  const tc = (t, y, font, col) => { g.font = font; g.fillStyle = col; g.textAlign = 'center'; g.fillText(t, 540, y); };
+  const pill = '#MELEKMARKET'; g.font = '800 30px Rubik, sans-serif'; const pw = g.measureText(pill).width + 56; g.fillStyle = '#1E2A4A'; g.beginPath(); g.roundRect(540 - pw / 2, 120, pw, 58, 29); g.fill(); tc(pill, 160, '800 30px Rubik, sans-serif', '#F2C14E');
+  const head = nick ? `${nick} si` : 'Aku'; tc(head, 270, '800 64px Rubik, sans-serif', '#1E2A4A');
+  let fs = 84; g.font = `800 ${fs}px Rubik, sans-serif`; while (g.measureText(C.name + '!').width > 980 && fs > 50) { fs -= 4; g.font = `800 ${fs}px Rubik, sans-serif`; }
+  tc(C.name + '!', 370, `800 ${fs}px Rubik, sans-serif`, '#1E2A4A');
+  const w = 820, h = w * 1050 / 750, x = 540 - w / 2, y = 450;
+  g.save(); g.shadowColor = 'rgba(30,42,74,.35)'; g.shadowBlur = 50; g.shadowOffsetY = 24; g.beginPath(); g.roundRect(x, y, w, h, 42); g.fillStyle = '#1E2A4A'; g.fill(); g.restore();
+  g.save(); g.beginPath(); g.roundRect(x, y, w, h, 42); g.clip(); g.drawImage(img, x, y, w, h); g.restore();
+  g.lineWidth = 7; g.strokeStyle = '#1E2A4A'; g.beginPath(); g.roundRect(x, y, w, h, 42); g.stroke();
+  tc('Kamu kartu apa?', 1700, '800 60px Rubik, sans-serif', '#1E2A4A');
+  tc('@leonardonurtanto · #MelekMarket', 1775, '600 36px Rubik, sans-serif', '#3A3F55');
+  tc('Kasih ilmu, bukan kasih sinyal.', 1840, '600 28px Rubik, sans-serif', '#6A6D7E');
+  return cv.toDataURL('image/jpeg', .9);
+}
+
+function fit() { const cb = document.getElementById('cb'); if (!cb) return; const w = Math.min(cb.parentElement.clientWidth, innerWidth - 32); const s = Math.min(.66, w / 760); cb.style.setProperty('--s', s); cb.firstElementChild.style.setProperty('--s', s); }
+
+function gallery() {
+  return `<section class="band gal"><div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap"><div><h2>Koleksi 6 kartu</h2><p style="margin:0;color:#3A3F55">Kartu kebuka cuma kalau kamu dapetin lewat kuis. Penasaran sama yang lain? Ulangi kuisnya.</p></div>
+    <div class="gnav"><button id="gp" aria-label="Sebelumnya">←</button><button id="gn" aria-label="Berikutnya">→</button></div></div>
+    <div class="strip" id="strip" tabindex="0">${CARDS.map((c, i) => `<figure>${seen.has(i + 1) ? `<img src="cards/card-${i + 1}.jpg" alt="Kartu ${esc(c.name)}" loading="lazy">` : `<div class="mc" style="background-image:url(cards/blur-${i + 1}.jpg)" role="img" aria-label="Kartu terkunci"><b>?</b></div>`}<figcaption>${esc(c.name)}</figcaption></figure>`).join('')}</div></section>`;
+}
+function wireGallery() {
+  const st = document.getElementById('strip'); if (!st) return;
+  const step = d => st.scrollBy({ left: d * (st.firstElementChild.clientWidth + 16), behavior: 'smooth' });
+  document.getElementById('gp').onclick = () => step(-1); document.getElementById('gn').onclick = () => step(1);
+  st.onkeydown = e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); };
+}
+
+function stop() { if (cleanup) { cleanup(); cleanup = null; } removeEventListener('resize', fit); }
+
+async function mount3D(n) {
+  const art = document.getElementById('art'), card = art.closest('.card'), img = document.getElementById('artimg');
+  let THREE;
+  try { THREE = await import(THREE_URL); } catch { img.style.display = 'block'; return; }
+  if (!document.body.contains(art)) return;
+  const W = 656, H = 448;
+  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setSize(W, H, false); r.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.outputColorSpace = THREE.SRGBColorSpace; art.appendChild(r.domElement);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, W / H, .1, 50); cam.position.set(.85, 1.55, 5.8); cam.lookAt(0, 1.12, 0);
+  scene.add(new THREE.HemisphereLight('#FFF6E4', '#8A7A6A', .7));
+  const sun = new THREE.DirectionalLight('#FFF1D6', 2.0); sun.position.set(3, 5, 4); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 }); scene.add(sun);
+  const rim = new THREE.DirectionalLight('#BFD4FF', .5); rim.position.set(-4, 3, -3); scene.add(rim);
+  const fl = new THREE.Mesh(new THREE.CircleGeometry(1.8, 48), new THREE.ShadowMaterial({ opacity: .22 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; scene.add(fl);
+  const ch = toonify(THREE, buildChar(THREE, n)); ch.position.y = -.08; scene.add(ch);
+  let rx = 0, ry = 0, spin = 0, drag = null, raf = 0, alive = true;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const onMove = e => { if (drag !== null) { spin += (e.clientX - drag) * .012; drag = e.clientX; return; }
+    if (e.pointerType !== 'mouse') return; const b = card.getBoundingClientRect(); if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) { rx = ry = 0; return; }
+    ry = ((e.clientX - b.left) / b.width - .5) * 16; rx = -((e.clientY - b.top) / b.height - .5) * 12; };
+  const onUp = () => { drag = null; };
+  art.addEventListener('pointerdown', e => { drag = e.clientX; });
+  addEventListener('pointermove', onMove); addEventListener('pointerup', onUp); addEventListener('pointercancel', onUp);
+  const loop = () => { if (!alive) return; if (drag === null && !reduce) spin += .008;
+    card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`; card.style.setProperty('--hx', (40 + ry * 2) + '%');
+    ch.rotation.y = -.3 + spin; r.render(scene, cam); raf = requestAnimationFrame(loop); };
+  loop();
+  cleanup = () => { alive = false; cancelAnimationFrame(raf); removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp); r.dispose(); r.forceContextLoss?.(); };
+}
+
+let last = null; try { last = JSON.parse(store.get('mm-last')); } catch {}
+if (location.hash === '#hasil' && last && last.card >= 1 && last.card <= 6) result(last, false); else landing();
+window.__test = { result, question, landing, setAns: a => { ans = a; } };
+}
+</script>
