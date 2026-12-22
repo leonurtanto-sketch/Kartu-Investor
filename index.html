@@ -99,9 +99,11 @@ h1 em{font-style:normal;background:var(--yel);padding:0 .18em;border-radius:.2em
 .strip .mc{aspect-ratio:750/1050;position:relative}
 .gnav{display:flex;gap:10px}.gnav button{width:48px;height:48px;border-radius:50%;border:3px solid var(--navy);background:#fff;font:800 20px Rubik}
 /* overlay simpan */
-.ov{position:fixed;inset:0;background:rgba(20,27,48,.82);display:grid;place-items:center;padding:20px;z-index:9}
-.ov div{text-align:center;color:#fff;font-size:17px;max-width:420px}
-.ov img{width:100%;max-height:72vh;object-fit:contain;border-radius:14px;margin-bottom:14px}
+.ov{position:fixed;inset:0;background:rgba(20,27,48,.9);display:flex;justify-content:center;align-items:flex-start;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));z-index:9;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ov>div{text-align:center;color:#fff;font-size:15px;width:100%;max-width:420px;margin:auto 0}
+.ov img{display:block;margin:0 auto 14px;max-width:100%;max-height:calc(100dvh - 210px);object-fit:contain;border-radius:14px}
+.ov .acts{justify-content:center;margin:0 0 10px;gap:10px}.ov .acts .btn{min-height:50px;padding:0 20px;font-size:17px}
+.ov p{margin:0;color:#E4DDCB;font-size:14px}
 footer{font-size:13px;color:#5A5E70;text-align:center}
 footer p{margin:4px auto;max-width:60em}
 /* kartu (sama dengan card/index.html) */
@@ -249,10 +251,13 @@ function result(sc, fresh) {
     let src = `cards/card-${n}.jpg`;
     try { src = await storyImage(n); } catch {}
     const fname = `kartu-melekmarket-${n}.jpg`;
-    ov.innerHTML = `<div><img src="${src}" alt="Gambar Story kartu ${esc(C.name)}"><p>Pasang di Story dan tag <b>@leonardonurtanto</b> ya! Kalau tombolnya gak jalan, tekan lama gambarnya (HP) atau klik kanan (laptop), terus pilih <b>Simpan gambar</b>.</p>
-      <div class="acts" style="justify-content:center"><a class="btn" href="${src}" download="${fname}">Download</a><button class="btn ghost" id="shr" hidden>Bagikan</button><button class="btn ghost" id="cls">Tutup</button></div></div>`;
-    try { const blob = await (await fetch(src)).blob(), file = new File([blob], fname, { type: 'image/jpeg' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) { const b = ov.querySelector('#shr'); b.hidden = false; b.onclick = () => navigator.share({ files: [file], text: 'Kamu kartu apa? #MelekMarket' }).catch(() => {}); } } catch {}
+    let file = null;
+    try { const blob = await (await fetch(src)).blob(); file = new File([blob], fname, { type: 'image/jpeg' }); } catch {}
+    const canShare = !!(file && navigator.canShare && navigator.canShare({ files: [file] }));
+    ov.innerHTML = `<div><img src="${src}" alt="Gambar Story kartu ${esc(C.name)}">
+      <div class="acts">${canShare ? '<button class="btn" id="shr">Simpan / Share ke Story</button>' : `<a class="btn" href="${src}" download="${fname}">Download gambar</a>`}<button class="btn ghost" id="cls">Tutup</button></div>
+      <p>${canShare ? 'Pilih <b>Simpan Gambar</b> atau langsung <b>Instagram</b>.' : 'Kalau gak ke-download, tekan lama gambarnya terus pilih <b>Simpan</b>.'} Jangan lupa tag <b>@leonardonurtanto</b> ya!</p></div>`;
+    if (canShare) ov.querySelector('#shr').onclick = () => navigator.share({ files: [file] }).catch(() => {});
   };
   document.getElementById('share').onclick = async () => {
     const note = document.getElementById('sharenote'), url = SHARE_URL || location.href.split('#')[0];
